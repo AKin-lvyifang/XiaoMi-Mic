@@ -1,0 +1,23 @@
+.build/
+.swiftpm/
+dist/
+.DS_Store
+*.xcuserstate
+
+# Local credentials and signing identities never belong in source control.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.keychain*
+Signing/
+
+# Private development notes and automation state.
+AGENTS.md
+.codex/
+.codex-memory/
+.codegraph/
+docs/
