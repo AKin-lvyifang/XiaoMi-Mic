@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-APP="${1:-$ROOT/dist/遥控设置.app}"
+OUTPUT_DIR="${PERSONAL_OUTPUT_DIR:-$ROOT/dist}"
+APP="${1:-$OUTPUT_DIR/遥控设置.app}"
 EXPECTED_MODE="${2:-}"
 [[ $# -le 2 ]] || { printf 'Usage: %s [APP_PATH] [persistent|development]\n' "$0" >&2; exit 2; }
+[[ "$OUTPUT_DIR" == /* ]] || { printf 'PERSONAL_OUTPUT_DIR must be an absolute path.\n' >&2; exit 2; }
 PLIST="$APP/Contents/Info.plist"
 BINARY="$APP/Contents/MacOS/PersonalRemote"
 fail() { printf '%s\n' "$*" >&2; exit 1; }

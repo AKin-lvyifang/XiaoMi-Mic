@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUTPUT_DIR="${PERSONAL_OUTPUT_DIR:-$ROOT/dist}"
 SIGNING_MODE=persistent
 SKIP_BUILD=0
 for argument in "$@"; do
@@ -14,7 +15,8 @@ for argument in "$@"; do
     *) printf 'Unknown argument: %s\n' "$argument" >&2; exit 2 ;;
   esac
 done
-APP="$ROOT/dist/遥控设置.app"
+[[ "$OUTPUT_DIR" == /* ]] || { printf 'PERSONAL_OUTPUT_DIR must be an absolute path.\n' >&2; exit 2; }
+APP="$OUTPUT_DIR/遥控设置.app"
 if [[ "$SKIP_BUILD" == 0 ]]; then
   PERSONAL_BUILD_CONFIGURATION=release "$ROOT/scripts/build-personal-app.sh" "--$SIGNING_MODE"
 fi
@@ -25,7 +27,7 @@ VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$PLIS
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { printf 'Invalid release version.\n' >&2; exit 1; }
 DMG_NAME="XiaoMi-Mic-v$VERSION-macos-arm64"
 if [[ "$SIGNING_MODE" == development ]]; then DMG_NAME="$DMG_NAME-development"; fi
-DMG="$ROOT/dist/$DMG_NAME.dmg"
+DMG="$OUTPUT_DIR/$DMG_NAME.dmg"
 WORK_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/personal-remote-dmg.XXXXXX")"
 STAGING="$WORK_ROOT/content"
 cleanup() { rm -rf "$WORK_ROOT"; }
@@ -64,13 +66,13 @@ fi
 /usr/bin/hdiutil verify "$WORK_ROOT/$DMG_NAME.dmg"
 BACKUP=""
 if [[ -e "$DMG" ]]; then
-  mkdir -p "$ROOT/dist/previous-personal-dmg"
-  BACKUP="$ROOT/dist/previous-personal-dmg/$DMG_NAME-$(date +%Y%m%d-%H%M%S)-${WORK_ROOT##*.}.dmg"
+  mkdir -p "$OUTPUT_DIR/previous-personal-dmg"
+  BACKUP="$OUTPUT_DIR/previous-personal-dmg/$DMG_NAME-$(date +%Y%m%d-%H%M%S)-${WORK_ROOT##*.}.dmg"
   mv "$DMG" "$BACKUP"
 fi
 if ! mv "$WORK_ROOT/$DMG_NAME.dmg" "$DMG"; then
   if [[ -n "$BACKUP" && ! -e "$DMG" ]]; then mv "$BACKUP" "$DMG"; fi
   exit 1
 fi
-(cd "$ROOT/dist" && /usr/bin/shasum -a 256 "$DMG_NAME.dmg" > "$DMG_NAME.dmg.sha256")
+(cd "$OUTPUT_DIR" && /usr/bin/shasum -a 256 "$DMG_NAME.dmg" > "$DMG_NAME.dmg.sha256")
 printf 'DMG: %s\nSHA256: %s.sha256\n' "$DMG" "$DMG"

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+OUTPUT_DIR="${PERSONAL_OUTPUT_DIR:-$ROOT/dist}"
 cd "$ROOT"
 
 SIGNING_MODE=persistent
@@ -20,6 +21,8 @@ case "$CONFIGURATION" in
   debug) [[ "$SIGNING_MODE" == development ]] || { printf 'Debug builds require --development.\n' >&2; exit 2; } ;;
   *) printf 'Unsupported build configuration: %s\n' "$CONFIGURATION" >&2; exit 2 ;;
 esac
+
+[[ "$OUTPUT_DIR" == /* ]] || { printf 'PERSONAL_OUTPUT_DIR must be an absolute path.\n' >&2; exit 2; }
 
 # This product deliberately uses only the public compatibility modules.
 unset SAYALL_AI_PACKAGE_PATH SAYALL_MAC_REMOTE_PACKAGE_PATH SAYALL_SIRI_REMOTE_PACKAGE_PATH SAYALL_ENABLE_SIRI_REMOTE SAYALL_CHROMECASE_PACKAGE_PATH SAYALL_COMBINATION_ACTIONS_PATH SAYALL_BUTTON_PROFILES_PACKAGE_PATH SAYALL_MEMBERSHIP_PACKAGE_PATH SAYALL_PRIVATE_ARTIFACT_PACKAGE_PATH REMOTE_MIC_HARDWARE_SIMULATION_PATH
@@ -45,7 +48,7 @@ fi
 BUILD_OPTIONS=(--disable-keychain --triple arm64-apple-macosx14.0 -c "$CONFIGURATION")
 swift build "${BUILD_OPTIONS[@]}" --product RemoteMic
 BIN="$(swift build "${BUILD_OPTIONS[@]}" --show-bin-path)"
-APP="$ROOT/dist/遥控设置.app"
+APP="$OUTPUT_DIR/遥控设置.app"
 # File Provider folders can recreate Finder metadata; sign in a temporary directory.
 STAGING_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/personal-remote-build.XXXXXX")"
 STAGING="$STAGING_ROOT/遥控设置.app"
@@ -84,16 +87,16 @@ else
 fi
 "$ROOT/scripts/verify-personal-app.sh" "$STAGING" "$SIGNING_MODE"
 
-# Finish and verify the copy before replacing only this repository's dist output.
-mkdir -p "$ROOT/dist"
-DELIVERY_ROOT="$(mktemp -d "$ROOT/dist/.personal-app-delivery.XXXXXX")"
+# Finish and verify the copy before replacing only the selected build output.
+mkdir -p "$OUTPUT_DIR"
+DELIVERY_ROOT="$(mktemp -d "$OUTPUT_DIR/.personal-app-delivery.XXXXXX")"
 DELIVERY_APP="$DELIVERY_ROOT/遥控设置.app"
 ditto --norsrc --noextattr --noqtn --noacl "$STAGING" "$DELIVERY_APP"
 "$ROOT/scripts/verify-personal-app.sh" "$DELIVERY_APP" "$SIGNING_MODE"
 BACKUP=""
 if [[ -e "$APP" ]]; then
-  mkdir -p "$ROOT/dist/previous-personal-app"
-  BACKUP="$ROOT/dist/previous-personal-app/遥控设置-$(date +%Y%m%d-%H%M%S)-${STAGING_ROOT##*.}.app"
+  mkdir -p "$OUTPUT_DIR/previous-personal-app"
+  BACKUP="$OUTPUT_DIR/previous-personal-app/遥控设置-$(date +%Y%m%d-%H%M%S)-${STAGING_ROOT##*.}.app"
   mv "$APP" "$BACKUP"
 fi
 if ! mv "$DELIVERY_APP" "$APP"; then

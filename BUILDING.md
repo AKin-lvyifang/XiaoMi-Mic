@@ -1,6 +1,6 @@
 # 从源码构建 XiaoMi-Mic
 
-以下命令在源码根目录运行，生成 Apple Silicon 版 `dist/遥控设置.app`。目标运行系统为 macOS 14 或更新版本；构建环境需要 Swift 6.2 或更新版本、macOS SDK 和 Xcode 命令行工具。首次编译需要联网下载已记录在 `Package.resolved` 中的 Sparkle 依赖。
+以下命令在源码根目录运行，默认生成 Apple Silicon 版 `dist/遥控设置.app`。目标运行系统为 macOS 14 或更新版本；构建环境需要 Swift 6.2 或更新版本、macOS SDK 和 Xcode 命令行工具。首次编译需要联网下载已记录在 `Package.resolved` 中的 Sparkle 依赖。
 
 ## 本地开发构建
 
@@ -24,6 +24,19 @@ release 包会在签名前对主程序执行 `strip -S`，去掉调试符号及�
 
 GitHub 下载的 Source code 压缩包不需要 `.git`。脚本将 `SourceRevision` 记为 `source-archive`；如已知对应的完整 Git 提交号，可通过 `SOURCE_REVISION` 环境变量提供 40 位 SHA。Git checkout 默认记录本仓库的完整 HEAD，不读取外层仓库的提交号。
 
+## 同步目录中的源码
+
+iCloud 或其他同步目录可能自动给 App 添加 Finder 元数据，导致严格签名校验报出 `resource fork, Finder information, or similar detritus not allowed`。此时把产物输出到普通本地目录，源码可以继续留在原处：
+
+```bash
+export PERSONAL_OUTPUT_DIR="$HOME/Library/Caches/XiaoMi-Mic/build"
+scripts/build-personal-app.sh --development
+scripts/build-personal-dmg.sh --development --skip-build
+scripts/verify-personal-app.sh
+```
+
+`PERSONAL_OUTPUT_DIR` 必须是绝对路径。请在同一个终端中运行这几步，或在每一步设置相同值。App、DMG、校验文件和旧产物备份都会进入该目录；验证脚本未指定 App 路径时也读取它。未设置时仍使用源码根目录下的 `dist/`。以下示例路径均按默认目录书写；使用自定义目录时，替换为实际输出位置。签名和严格校验规则保持不变。
+
 ## 测试与 DMG
 
 ```bash
@@ -33,7 +46,7 @@ scripts/build-personal-dmg.sh --development
 
 DMG 脚本会生成 release App，随后生成 `dist/XiaoMi-Mic-v0.1.0-macos-arm64-development.dmg` 和同名 `.sha256` 文件。已经有同一签名模式的 release App 时，可加 `--skip-build` 复用它。
 
-DMG 顶层只有 `遥控设置.app`、指向 `/Applications` 的链接和安装说明。脚本验证 App 的个人入口、arm64 架构、macOS 14 目标、嵌套签名与许可文件，再用 `hdiutil verify` 验证磁盘映像。构建过程只替换本仓库 `dist/` 中的产物，旧产物留在 `dist/previous-personal-app/` 或 `dist/previous-personal-dmg/`，不会覆盖已安装的 App。
+DMG 顶层只有 `遥控设置.app`、指向 `/Applications` 的链接和安装说明。脚本验证 App 的个人入口、arm64 架构、macOS 14 目标、嵌套签名与许可文件，再用 `hdiutil verify` 验证磁盘映像。构建过程只替换所选输出目录中的产物，旧产物留在该目录下的 `previous-personal-app/` 或 `previous-personal-dmg/`，不会覆盖已安装的 App。
 
 也可以单独检查产物：
 
