@@ -41,7 +41,7 @@
 2. 重新打开“遥控设置”，“连接与后台 → 声音通道”应显示已检测到 MiRemoteV 2ch。
 3. 在微信输入法的语音输入设置中，把麦克风选为 `MiRemoteV 2ch`。
 
-卸载运行 `scripts/install-mic-driver.sh --uninstall`。遥控器收音链路仍需在你的设备上实测。
+卸载运行 `scripts/install-mic-driver.sh --uninstall`。已在 Apple 芯片 Mac（macOS 15）+ 小米蓝牙遥控器 2 Pro + 微信输入法上实测：对着遥控器说话可以出字。
 
 ![麦克风键映射为 Fn](assets/images/voice-key.png)
 

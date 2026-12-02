@@ -41,7 +41,7 @@ To speak into the remote itself, install `MiRemoteV 2ch`:
 2. Reopen Remote Settings; the 声音通道 (audio route) card on 连接与后台 (Connection) should report MiRemoteV 2ch.
 3. In WeChat Input's voice settings, set the microphone to `MiRemoteV 2ch`.
 
-To remove it, run `scripts/install-mic-driver.sh --uninstall`. Verify remote audio capture on your own setup.
+To remove it, run `scripts/install-mic-driver.sh --uninstall`. Tested on an Apple silicon Mac (macOS 15) with Xiaomi Bluetooth Remote 2 Pro and WeChat Input: speech into the remote produces text.
 
 ![Map the microphone button to Fn](assets/images/voice-key.png)
 
