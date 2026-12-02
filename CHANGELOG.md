@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## v0.1.1 — 2026-12-03
 
-- 新增 `scripts/install-mic-driver.sh`：从 SayAll 官方公证安装包中单独安装 `MiRemoteV 2ch` 遥控器麦克风驱动，支持 `--uninstall`；DMG 仍不捆绑驱动。
+- 支持用遥控器自带麦克风说话：新增 `scripts/install-mic-driver.sh`，从 SayAll 官方公证安装包中单独安装 `MiRemoteV 2ch` 驱动，支持卸载；已在 Apple 芯片 Mac + 小米蓝牙遥控器 2 Pro + 微信输入法上实测可出字。DMG 仍不捆绑驱动。
+- 更换本地签名身份：从 v0.1.0 更新后，需要在系统设置中重新授权“输入监控”和“辅助功能”。
 
 ## v0.1.0 — 2026-09-19
 

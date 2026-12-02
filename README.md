@@ -10,9 +10,9 @@
 
 ## 下载与安装
 
-首版 v0.1.0 提供 **Apple Silicon（M 系列芯片）、macOS 14 及以上**的 DMG。Windows 版尚未提供。
+v0.1.1 提供 **Apple Silicon（M 系列芯片）、macOS 14 及以上**的 DMG。Windows 版尚未提供。
 
-1. 从 [Releases](https://github.com/AKin-lvyifang/XiaoMi-Mic/releases/latest) 下载 `XiaoMi-Mic-v0.1.0-macos-arm64.dmg`。
+1. 从 [Releases](https://github.com/AKin-lvyifang/XiaoMi-Mic/releases/latest) 下载 `XiaoMi-Mic-v0.1.1-macos-arm64.dmg`。
 2. 打开 DMG，把“遥控设置”拖进 `Applications`，再从“应用程序”打开。
 3. 本版使用本地签名，尚未经过 Apple Developer ID 签名与公证。如果系统阻止首次打开，在“系统设置 → 隐私与安全性”中查看该应用的提示，并选择“仍要打开”。无需安装或信任项目作者的证书。
 4. 在 macOS 蓝牙设置中配对小米蓝牙遥控器 2 Pro，再打开应用的“连接与后台”。
@@ -37,11 +37,17 @@
 
 想对着遥控器说话，需要安装 `MiRemoteV 2ch`：
 
-1. 在本仓库目录运行 `scripts/install-mic-driver.sh`，按提示输入 Mac 登录密码。脚本从 [SayAll](https://github.com/HD838A/remote-mic-app/releases/tag/v1.9.21) 官方发布下载经 Apple 公证的安装包，核对校验值和签名后只安装其中的驱动，不安装 SayAll 应用，避免两个应用争用遥控器。
+1. 打开“终端”，运行下面这行，按提示输入 Mac 登录密码（已下载源码时也可直接运行 `scripts/install-mic-driver.sh`）：
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/AKin-lvyifang/XiaoMi-Mic/main/scripts/install-mic-driver.sh | bash
+   ```
+
+   脚本从 [SayAll](https://github.com/HD838A/remote-mic-app/releases/tag/v1.9.21) 官方发布下载经 Apple 公证的安装包，核对校验值和签名后只安装其中的驱动，不安装 SayAll 应用，避免两个应用争用遥控器。
 2. 重新打开“遥控设置”，“连接与后台 → 声音通道”应显示已检测到 MiRemoteV 2ch。
 3. 在微信输入法的语音输入设置中，把麦克风选为 `MiRemoteV 2ch`。
 
-卸载运行 `scripts/install-mic-driver.sh --uninstall`。已在 Apple 芯片 Mac（macOS 15）+ 小米蓝牙遥控器 2 Pro + 微信输入法上实测：对着遥控器说话可以出字。
+卸载：在上面命令末尾加 ` -s -- --uninstall`。已在 Apple 芯片 Mac（macOS 15）+ 小米蓝牙遥控器 2 Pro + 微信输入法上实测：对着遥控器说话可以出字。
 
 ![麦克风键映射为 Fn](assets/images/voice-key.png)
 

@@ -10,9 +10,9 @@ This is an independent derivative of [SayAll](https://github.com/HD838A/remote-m
 
 ## Install
 
-The v0.1.0 DMG supports **Apple Silicon Macs with macOS 14 or later**. A Windows installer is not available yet. The app's interface is currently in Chinese.
+The v0.1.1 DMG supports **Apple Silicon Macs with macOS 14 or later**. A Windows installer is not available yet. The app's interface is currently in Chinese.
 
-1. Download `XiaoMi-Mic-v0.1.0-macos-arm64.dmg` from [Releases](https://github.com/AKin-lvyifang/XiaoMi-Mic/releases/latest).
+1. Download `XiaoMi-Mic-v0.1.1-macos-arm64.dmg` from [Releases](https://github.com/AKin-lvyifang/XiaoMi-Mic/releases/latest).
 2. Open the DMG, drag “遥控设置” into `Applications`, then launch it from Applications.
 3. This release uses a local signing identity, without Apple Developer ID signing or notarization. If macOS blocks the first launch, review the app's message in **System Settings → Privacy & Security** and choose **Open Anyway**. You do not need to install or trust the author's certificate.
 4. Pair the Xiaomi Bluetooth Remote 2 Pro in macOS Bluetooth settings. Open the app's **连接与后台** (Connection & Background) page.
@@ -37,11 +37,17 @@ Pressing the remote button presses Fn; releasing it releases Fn. Short and long 
 
 To speak into the remote itself, install `MiRemoteV 2ch`:
 
-1. From this repository, run `scripts/install-mic-driver.sh` and enter your Mac login password when asked. The script downloads the notarized installer from the official [SayAll](https://github.com/HD838A/remote-mic-app/releases/tag/v1.9.21) release, verifies its checksum and signature, and installs only the driver. SayAll.app is not installed, so the two apps do not compete for the remote.
+1. Open Terminal, run the line below and enter your Mac login password when asked (or run `scripts/install-mic-driver.sh` from a source checkout):
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/AKin-lvyifang/XiaoMi-Mic/main/scripts/install-mic-driver.sh | bash
+   ```
+
+   The script downloads the notarized installer from the official [SayAll](https://github.com/HD838A/remote-mic-app/releases/tag/v1.9.21) release, verifies its checksum and signature, and installs only the driver. SayAll.app is not installed, so the two apps do not compete for the remote.
 2. Reopen Remote Settings; the 声音通道 (audio route) card on 连接与后台 (Connection) should report MiRemoteV 2ch.
 3. In WeChat Input's voice settings, set the microphone to `MiRemoteV 2ch`.
 
-To remove it, run `scripts/install-mic-driver.sh --uninstall`. Tested on an Apple silicon Mac (macOS 15) with Xiaomi Bluetooth Remote 2 Pro and WeChat Input: speech into the remote produces text.
+To remove it, append ` -s -- --uninstall` to the command above. Tested on an Apple silicon Mac (macOS 15) with Xiaomi Bluetooth Remote 2 Pro and WeChat Input: speech into the remote produces text.
 
 ![Map the microphone button to Fn](assets/images/voice-key.png)
 

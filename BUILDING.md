@@ -44,7 +44,7 @@ swift test --disable-keychain
 scripts/build-personal-dmg.sh --development
 ```
 
-DMG 脚本会生成 release App，随后生成 `dist/XiaoMi-Mic-v0.1.0-macos-arm64-development.dmg` 和同名 `.sha256` 文件。已经有同一签名模式的 release App 时，可加 `--skip-build` 复用它。
+DMG 脚本会生成 release App，随后生成 `dist/XiaoMi-Mic-v0.1.1-macos-arm64-development.dmg` 和同名 `.sha256` 文件。已经有同一签名模式的 release App 时，可加 `--skip-build` 复用它。
 
 DMG 顶层只有 `遥控设置.app`、指向 `/Applications` 的链接和安装说明。脚本验证 App 的个人入口、arm64 架构、macOS 14 目标、嵌套签名与许可文件，再用 `hdiutil verify` 验证磁盘映像。构建过程只替换所选输出目录中的产物，旧产物留在该目录下的 `previous-personal-app/` 或 `previous-personal-dmg/`，不会覆盖已安装的 App。
 
@@ -52,7 +52,7 @@ DMG 顶层只有 `遥控设置.app`、指向 `/Applications` 的链接和安装�
 
 ```bash
 scripts/verify-personal-app.sh "dist/遥控设置.app" development
-hdiutil verify "dist/XiaoMi-Mic-v0.1.0-macos-arm64-development.dmg"
+hdiutil verify "dist/XiaoMi-Mic-v0.1.1-macos-arm64-development.dmg"
 ```
 
 自动测试覆盖配置保存、按键映射、按下与松开、音频状态及异常恢复。遥控器连接、微信输入法实际出字、Codex 听写、登录启动和音频驱动仍需在真实环境中验证。可选的上游硬件模拟包与 Apple Watch 扩展未包含在普通公开构建中，相关条件测试不代表已运行。
@@ -68,6 +68,6 @@ scripts/build-personal-app.sh
 scripts/build-personal-dmg.sh --skip-build
 ```
 
-对应发布文件为 `dist/XiaoMi-Mic-v0.1.0-macos-arm64.dmg`。正式发布应从已提交的源码构建，核对 App 内 `SourceRevision` 与该提交的完整 SHA 一致，再分发对应源码和 DMG。
+对应发布文件为 `dist/XiaoMi-Mic-v0.1.1-macos-arm64.dmg`。正式发布应从已提交的源码构建，核对 App 内 `SourceRevision` 与该提交的完整 SHA 一致，再分发对应源码和 DMG。
 
-本地持久签名保持更新前后的身份一致，但不等同于 Apple Developer ID 或 Apple 公证。当前脚本不执行公证、不改变证书信任、不修改系统隐私权限，也不安装音频驱动。遥控器收音需要另行安装兼容的虚拟音频设备，并在接收应用中选择它；仅构建成功不能证明这条声音链路已经可用。
+本地持久签名保持更新前后的身份一致，但不等同于 Apple Developer ID 或 Apple 公证。当前脚本不执行公证、不改变证书信任、不修改系统隐私权限，也不安装音频驱动。遥控器收音需运行 `scripts/install-mic-driver.sh` 安装 `MiRemoteV 2ch`，并在接收应用中选择它；仅构建成功不能证明这条声音链路已经可用。
