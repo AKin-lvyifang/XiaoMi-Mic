@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- 新增 `scripts/install-mic-driver.sh`：从 SayAll 官方公证安装包中单独安装 `MiRemoteV 2ch` 遥控器麦克风驱动，支持 `--uninstall`；DMG 仍不捆绑驱动。
+
 ## v0.1.0 — 2026-09-19
 
 遥控设置首次公开发布，适用于 Apple Silicon Mac 与小米蓝牙遥控器 2 Pro。

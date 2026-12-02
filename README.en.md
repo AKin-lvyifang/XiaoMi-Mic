@@ -33,7 +33,15 @@ Install and enable **WeChat Input for macOS**, and select Fn as its voice-input 
 
 Pressing the remote button presses Fn; releasing it releases Fn. Short and long presses follow your actual button action. Left Command, Right Command and Right Option are also available; select the same trigger in your input method.
 
-**Triggering dictation and capturing sound are separate.** This DMG does not include the `MiRemoteV 2ch` virtual audio driver. Use your Mac's built-in or an existing microphone first. A “MiRemoteV 2ch not detected” message does not prevent key mapping. Capturing audio from the remote itself requires a separately configured compatible audio route and is not included as an out-of-the-box capability of this release.
+**Triggering dictation and capturing sound are separate.** The DMG does not include the `MiRemoteV 2ch` virtual audio driver. You do not need it when using your Mac's built-in or an existing microphone; a “MiRemoteV 2ch not detected” message does not prevent key mapping.
+
+To speak into the remote itself, install `MiRemoteV 2ch`:
+
+1. From this repository, run `scripts/install-mic-driver.sh` and enter your Mac login password when asked. The script downloads the notarized installer from the official [SayAll](https://github.com/HD838A/remote-mic-app/releases/tag/v1.9.21) release, verifies its checksum and signature, and installs only the driver. SayAll.app is not installed, so the two apps do not compete for the remote.
+2. Reopen Remote Settings; the 声音通道 (audio route) card on 连接与后台 (Connection) should report MiRemoteV 2ch.
+3. In WeChat Input's voice settings, set the microphone to `MiRemoteV 2ch`.
+
+To remove it, run `scripts/install-mic-driver.sh --uninstall`. Verify remote audio capture on your own setup.
 
 ![Map the microphone button to Fn](assets/images/voice-key.png)
 

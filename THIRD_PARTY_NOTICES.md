@@ -89,7 +89,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 
 SayAll's `MiRemoteV2ch.driver` is derived from the pinned BlackHole source. Its compatibility changes report the Audio Device transport type as USB and use a separate CFPlugIn factory UUID, allowing the device to coexist with `BlackHole2ch.driver`.
 
-This repository retains the application's device-selection and audio-output integration in `Sources/RemoteMic/DoubaoAudioDevice.swift` and `Sources/RemoteMic/AudioOutput.swift`. It does not contain BlackHole's driver source, the upstream driver-build script and patch, or a driver binary. The macOS App-only release does not install or bundle BlackHole or `MiRemoteV2ch.driver`; any separately obtained driver remains subject to its own distribution and license terms.
+This repository retains the application's device-selection and audio-output integration in `Sources/RemoteMic/DoubaoAudioDevice.swift` and `Sources/RemoteMic/AudioOutput.swift`. It does not contain BlackHole's driver source, the upstream driver-build script and patch, or a driver binary. The macOS App-only release does not install or bundle BlackHole or `MiRemoteV2ch.driver`; any separately obtained driver remains subject to its own distribution and license terms. The optional `scripts/install-mic-driver.sh` downloads SayAll's notarized v1.9.21 installer from its official GitHub release at install time and installs only `MiRemoteV2ch.driver`; this repository does not redistribute the driver.
 
 ## MiRemoteVoice
 

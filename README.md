@@ -33,7 +33,15 @@
 
 语音键按下时模拟 Fn 按下，松开时模拟 Fn 松开，短按和长按都跟随实际动作。需要别的触发键时，可以选择左 Command、右 Command 或右 Option，并在输入法中设置相同的键。
 
-**按键触发与声音来源是两件事。** 本版 DMG 不附带 `MiRemoteV 2ch` 虚拟音频驱动。先使用 Mac 自带或已接入的麦克风即可；“未检测到 MiRemoteV 2ch”不会阻止 Fn 映射。要通过遥控器本身收音，还需要另外配置兼容音频通道，本版不承诺装好即可使用遥控器麦克风。
+**按键触发与声音来源是两件事。** DMG 不附带 `MiRemoteV 2ch` 虚拟音频驱动。只用 Mac 自带或已接入的麦克风时无需安装；“未检测到 MiRemoteV 2ch”不会阻止 Fn 映射。
+
+想对着遥控器说话，需要安装 `MiRemoteV 2ch`：
+
+1. 在本仓库目录运行 `scripts/install-mic-driver.sh`，按提示输入 Mac 登录密码。脚本从 [SayAll](https://github.com/HD838A/remote-mic-app/releases/tag/v1.9.21) 官方发布下载经 Apple 公证的安装包，核对校验值和签名后只安装其中的驱动，不安装 SayAll 应用，避免两个应用争用遥控器。
+2. 重新打开“遥控设置”，“连接与后台 → 声音通道”应显示已检测到 MiRemoteV 2ch。
+3. 在微信输入法的语音输入设置中，把麦克风选为 `MiRemoteV 2ch`。
+
+卸载运行 `scripts/install-mic-driver.sh --uninstall`。遥控器收音链路仍需在你的设备上实测。
 
 ![麦克风键映射为 Fn](assets/images/voice-key.png)
 
